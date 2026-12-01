@@ -55,7 +55,7 @@
             <div class="items">
                 <img src="./images/dr.varga-toth_andrea.jpg" alt="dr.varga-toth andrea">
                 <p class="orvos">Dr. Varga-Tóth Andrea</p>
-                <p class="orvos-leiras">Szülész- és nőgyógyász</p>
+                <p class="orvos-leiras">Szülész- és nőgyógyász<br><a href="./oneletrajz_dr.varga-toth_andrea.html">Önéletrajz</a></p>
             </div>
             <div class="items">
                 <img src="./images/dr.saghy_laszlo.jpg" alt="dr.saghy laszlo">
@@ -179,8 +179,6 @@
                 </table>
             </div>
         </div>
-        <!-- <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.5348641120763!2d20.107272692501507!3d46.23699090703028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4744862e12e13d87%3A0xe4999123527efbde!2sGalenus%20Szakrendel%C5%91!5e1!3m2!1shu!2shu!4v1792254681296!5m2!1shu!2shu" referrerpolicy="strict-origin-when-cross-origin">
-        </iframe> -->
     </main>
     <footer>
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.5348641120763!2d20.107272692501507!3d46.23699090703028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4744862e12e13d87%3A0xe4999123527efbde!2sGalenus%20Szakrendel%C5%91!5e1!3m2!1shu!2shu!4v1792254681296!5m2!1shu!2shu" referrerpolicy="strict-origin-when-cross-origin">
@@ -204,5 +202,40 @@
             Szeged, Gera Sándor u. 4, 6729 
         </p>
     </footer>
+    <script>
+        document.querySelectorAll('.navbar-right a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Megakadályozza, hogy a #id megjelenjen az URL-ben
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth' // Megtartja a finom görgetést
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+    // Ellenőrizzük, hogy van-e hash az URL-ben (pl. #kezdooldal)
+    if (window.location.hash) {
+        const targetId = window.location.hash.substring(1);
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+            // 1. Megakadályozzuk, hogy a böngésző azonnal odaugorjon (hogy ne villanjon)
+            setTimeout(() => {
+                // 2. Sima görgetéssel odanavigálunk
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+
+                // 3. Eltávolítjuk a hash-t a címsorból anélkül, hogy újratöltenénk az oldalat
+                history.replaceState(null, document.title, window.location.pathname + window.location.search);
+            }, 50);
+        }
+    }
+});
+    </script>
 </body>
 </html>

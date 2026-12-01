@@ -1,10 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300;400;500;600;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-html {
-    scroll-behavior: smooth;
-}
-
-html, body {
+body {
     margin: 0;
     padding: 0;
     font-family: "hind vadodara";
@@ -142,13 +138,6 @@ a {
     }
 }
 
-/* .hero div h1 {
-    padding: 0.3em 0.1em;
-    background-color: #14516d;
-    border-radius: 50px;
-    margin: 0;
-} */
-
 .decor {
     margin: 3rem 2.5rem;
     background-color: #14516d;
@@ -164,6 +153,11 @@ a {
     justify-content: center;
     align-items: flex-start;
     gap: 1em;
+}
+
+.main-grid a {
+    font-weight: 550;
+    text-decoration: underline;
 }
 
 .items {
