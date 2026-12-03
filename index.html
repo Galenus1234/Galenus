@@ -205,32 +205,32 @@
     <script>
         document.querySelectorAll('.navbar-right a[href^="#"]').forEach(link => {
             link.addEventListener('click', function(e) {
-                e.preventDefault(); // Megakadályozza, hogy a #id megjelenjen az URL-ben
+                e.preventDefault();
                 
                 const targetId = this.getAttribute('href');
                 const targetElement = document.querySelector(targetId);
                 
                 if (targetElement) {
                     targetElement.scrollIntoView({
-                        behavior: 'smooth' // Megtartja a finom görgetést
+                        behavior: 'smooth'
                     });
                 }
             });
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-    // Ellenőrizzük, hogy van-e hash az URL-ben (pl. #kezdooldal)
+    
     if (window.location.hash) {
         const targetId = window.location.hash.substring(1);
         const targetElement = document.getElementById(targetId);
 
         if (targetElement) {
-            // 1. Megakadályozzuk, hogy a böngésző azonnal odaugorjon (hogy ne villanjon)
+            
             setTimeout(() => {
-                // 2. Sima görgetéssel odanavigálunk
+                
                 targetElement.scrollIntoView({ behavior: 'smooth' });
 
-                // 3. Eltávolítjuk a hash-t a címsorból anélkül, hogy újratöltenénk az oldalat
+                
                 history.replaceState(null, document.title, window.location.pathname + window.location.search);
             }, 50);
         }
@@ -239,3 +239,4 @@
     </script>
 </body>
 </html>
+<!-- Boda David -->
